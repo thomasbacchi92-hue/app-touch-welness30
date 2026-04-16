@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Touch Welness App</title>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <link rel="stylesheet" href="Mobile_Style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script src="../Menu.js"></script>
+    <script src="Mobile_Core.js"></script>
+    <script src="Mobile_Agenda.js"></script>
+    <script src="Mobile_Cabina.js"></script>
+    <script src="Mobile_Lista.js"></script>
+    <script src="pwa-install.js"></script>
+</head>
+<body>
+
+<div id="toastBlue"><i class="material-icons-round">info</i> <span id="toastMsg">Notifica</span></div>
+
+<div class="m-navbar">
+    <div class="m-nav-left">
+        <div class="m-logo">TOUCH<span>WELNESS</span></div>
+    </div>
+    <div class="m-nav-right">
+        <button class="m-btn-icon" onclick="window.toggleMenu(event)"><i class="material-icons-round">menu</i></button>
+    </div>
+</div>
+
+<div class="m-view-container">
+    
+    <div id="view-agenda" class="m-view active">
+        <div class="m-date-header">
+            <button onclick="m_changeDate(-1)"><i class="material-icons-round">chevron_left</i></button>
+            <input type="date" id="mainDate" onchange="m_renderAgenda()">
+            <button onclick="m_changeDate(1)"><i class="material-icons-round">chevron_right</i></button>
+        </div>
+        <div id="agendaGrid" class="m-grid-agenda"></div>
+    </div>
+
+    <div id="view-lista" class="m-view">
+        <div class="m-search-bar">
+            <i class="material-icons-round">search</i>
+            <input type="text" id="mSearchPredictive" placeholder="Cerca cliente o trattamento..." onkeyup="m_handlePredictiveSearch()">
+            <button onclick="m_toggleAdvFilters()"><i class="material-icons-round">filter_list</i></button>
+        </div>
+        
+        <div id="mAdvBox" class="m-adv-filters">
+            <div class="m-filter-row">
+                <input type="date" id="mFDateDal">
+                <input type="date" id="mFDateAl">
+            </div>
+            <select id="mFStato" onchange="m_renderLista()">
+                <option value="all">Tutti gli stati</option>
+                <option value="pagato">Solo Pagati</option>
+                <option value="da_pagare">Da Pagare</option>
+            </select>
+            <select id="mFOperatore" onchange="m_renderLista()">
+                <option value="all">Tutti gli Operatori</option>
+            </select>
+        </div>
+
+        <div id="mListaContent" class="m-list-results"></div>
+    </div>
+
+    <div id="view-cabina" class="m-view">
+        <div class="timer-section">
+            <div class="timer-circle" id="cabinaTimerCircle">
+                <div class="timer-display" id="cabinaTimerDisplay">50:00</div>
+                <div class="timer-status" id="cabinaTimerStatus">PRONTO</div>
+            </div>
+            
+            <div class="timer-controls">
+                <button class="btn-timer-reset" onclick="cabinaResetTimer()"><i class="material-icons-round">history</i></button>
+                <button class="btn-timer-play" id="btnCabinaPlay" onclick="cabinaToggleTimer()"><i class="material-icons-round">play_arrow</i></button>
+            </div>
+
+            <div class="timer-presets">
+                <button onclick="cabinaSetTimer(30)">30m</button>
+                <button onclick="cabinaSetTimer(50)" class="active">50m</button>
+                <button onclick="cabinaSetTimer(80)">80m</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="m-bottom-bar">
+    <button class="m-tab-btn active" onclick="m_switchTab('agenda')">
+        <i class="material-icons-round">calendar_today</i>
+        <span>Agenda</span>
+    </button>
+    <button class="m-tab-btn" onclick="m_switchTab('lista')">
+        <i class="material-icons-round">analytics</i>
+        <span>Business</span>
+    </button>
+    <button class="m-tab-btn" onclick="m_switchTab('cabina')">
+        <i class="material-icons-round">timer</i>
+        <span>Cabina</span>
+    </button>
+    <button id="btn-installa-app" class="m-tab-btn" style="display:none;" onclick="installaAppMobile()">
+        <i class="material-icons-round">get_app</i>
+        <span>Installa</span>
+    </button>
+</div>
+
+<div id="customerProfileModal" class="m-modal">
+    </div>
+
+</body>
+</html>
